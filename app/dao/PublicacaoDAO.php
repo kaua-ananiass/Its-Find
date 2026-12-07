@@ -1,6 +1,6 @@
 <?php
 
-// DAO: concentra o SQL usado para consultar e cadastrar as publicações.
+// DAO: reúne as consultas e alterações da tabela publicacoes.
 class PublicacaoDAO
 {
     private PDO $conexao;
@@ -12,7 +12,7 @@ class PublicacaoDAO
 
     public function listarCartas(string $busca = '', string $tipo = ''): array
     {
-        // JOIN traz o nome da categoria e do local a partir dos IDs salvos.
+        // JOIN liga as tabelas pelos IDs. WHERE esconde as publicações inativas.
         $sql = "SELECT
                     publicacoes.*,
                     publicacoes.nome_responsavel AS responsavel,
@@ -27,9 +27,11 @@ class PublicacaoDAO
 
         if ($busca !== '') {
             $sql .= ' AND publicacoes.titulo LIKE :busca';
+            // Os % permitem encontrar o texto em qualquer parte do título.
             $parametros['busca'] = '%' . $busca . '%';
         }
 
+        // Só aplica o filtro se o tipo for uma das duas opções permitidas.
         if (in_array($tipo, ['perdido', 'encontrado'], true)) {
             $sql .= ' AND publicacoes.tipo = :tipo';
             $parametros['tipo'] = $tipo;
@@ -37,6 +39,7 @@ class PublicacaoDAO
 
         $sql .= ' ORDER BY publicacoes.criado_em DESC, publicacoes.id DESC';
         $consulta = $this->conexao->prepare($sql);
+        // Executa a consulta com os filtros, mantendo os valores separados do SQL.
         $consulta->execute($parametros);
         return $consulta->fetchAll();
     }
@@ -69,6 +72,7 @@ class PublicacaoDAO
         return (int) $this->conexao->lastInsertId();
     }
 
+    // A gestão precisa ver todas as publicações, inclusive as inativas.
     public function listarParaGestao(): array
     {
         $sql = 'SELECT id, titulo, tipo, status, nome_responsavel FROM publicacoes ORDER BY id DESC';
@@ -85,6 +89,7 @@ class PublicacaoDAO
 
     public function atualizar(int $id, array $dados): void
     {
+        // SET define os novos valores; WHERE limita a alteração ao ID escolhido.
         $sql = "UPDATE publicacoes SET
                     nome_responsavel = :nome_responsavel,
                     id_categoria = :id_categoria,
@@ -118,6 +123,7 @@ class PublicacaoDAO
 
     public function excluir(int $id): void
     {
+        // WHERE evita que a exclusão atinja todos os registros.
         $sql = 'DELETE FROM publicacoes WHERE id = :id';
         $consulta = $this->conexao->prepare($sql);
         $consulta->execute(['id' => $id]);

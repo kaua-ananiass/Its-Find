@@ -10,6 +10,7 @@ class UsuarioDAO
         $this->conexao = $conexao;
     }
 
+    // Busca a conta para o login, incluindo o hash usado para conferir a senha.
     public function buscarPorEmail(string $email): array|false
     {
         $sql = 'SELECT id, nome, email, senha FROM usuarios WHERE email = :email';
