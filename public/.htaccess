@@ -1,0 +1,7 @@
+Options -Indexes
+DirectoryIndex index.php
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_value upload_max_filesize 5M
+    php_value post_max_size 7M
+</IfModule>
