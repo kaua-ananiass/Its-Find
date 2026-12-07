@@ -19,8 +19,8 @@ CREATE TABLE usuarios (
 INSERT INTO usuarios (nome, email, senha)
 VALUES (
     'Administrador',
-    'admin@itsfind.test',
-    '$2y$12$jR5nRQnxv1XB43SSWOElEuRmXuNn0nkzd1Oa/XGgEenFb.lzFA8fe'
+    'admin@itsfind.com',
+    '$2y$12$UuT6/1vzOde5rgeDWNcfMOK5AxPOeOIzPK1D5/Or3h.2r5fx6Aske'
 );
 
 -- Categorias de objetos

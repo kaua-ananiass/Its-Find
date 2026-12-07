@@ -18,7 +18,7 @@ As configurações também aceitam as variáveis de ambiente `DB_HOST`, `DB_PORT
 `DB_NOME`, `DB_USUARIO` e `DB_SENHA`. O upload precisa das extensões PHP `gd` e
 `fileinfo`, além de permissão de escrita em `public/uploads`. A conexão usa `pdo_mysql`.
 
-A conta inicial de gestão é `admin@itsfind.test`, com senha `Itsfind@2026`.
+A conta inicial de gestão é `admin@itsfind.com`, com senha `123456`.
 Essa conta serve para demonstração local; altere suas credenciais antes de disponibilizar o sistema.
 O banco inicia sem publicações; cadastre os objetos pelo site.
 
